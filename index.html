@@ -98,14 +98,14 @@
   /* ============ HERO ============ */
   .hero {
     position:relative;
-    min-height:92vh;
-    min-height:92svh;
+    min-height:100vh;
+    min-height:100svh;
     display:flex;
     flex-direction:column;
     align-items:flex-start;
     justify-content:flex-end;
     overflow:hidden;
-    padding:0 7vw 11vh;
+    padding:0 7vw 9vh;
     text-align:left;
   }
   .hero-video {
@@ -116,9 +116,12 @@
     content:''; position:absolute; inset:0; z-index:1;
     background:linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.04) 40%, rgba(0,0,0,0.62) 100%);
   }
+  .hero-scroll{ position:absolute; z-index:2; right:7vw; bottom:9vh; width:1px; height:56px; background:rgba(255,255,255,0.28); overflow:hidden; }
+  .hero-scroll::after{ content:""; position:absolute; left:0; top:-40%; width:100%; height:40%; background:#fff; animation:heroScroll 2.2s ease-in-out infinite; }
+  @keyframes heroScroll{ 0%{top:-40%} 100%{top:100%} }
   .hero-info { position:relative; z-index:2; width:100%; max-width:420px; }
   .hero-title {
-    font-size:7.6vw;
+    font-size:8.4vw;
     font-weight:700;
     letter-spacing:-0.02em;
     line-height:1.32;
@@ -503,8 +506,8 @@
     /* vw units follow the full window on desktop; pin everything to the 430px column */
     .top-nav { left:calc(50% - 215px); right:calc(50% - 215px); }
     .intro-logo { font-size:24px; }
-    .hero { padding:0 30px 11vh; }
-    .hero-title { font-size:32px; }
+    .hero { padding:0 30px 9vh; }
+    .hero-title { font-size:34px; }
     .hero-sub { font-size:15px; }
   }
 </style>
@@ -543,6 +546,7 @@
     <p class="hero-sub">유럽산 원단 &amp; 부자재로<br>국내 장인이 완성하는 소파</p>
 
   </div>
+  <span class="hero-scroll" aria-hidden="true"></span>
 </section>
 
 <section class="statement">
